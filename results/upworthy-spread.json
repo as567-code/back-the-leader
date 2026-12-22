@@ -1,0 +1,8 @@
+{
+ "source": "Upworthy Research Archive, confirmatory set, CC BY 4.0",
+ "tests": 14894,
+ "arms": 69377,
+ "rowsSkippedFaultyRandomisation": 19852,
+ "logSpread": 0.27,
+ "medianBestOverWorst": 1.88
+}
