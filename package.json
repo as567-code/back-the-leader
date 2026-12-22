@@ -1,0 +1,12 @@
+{
+  "name": "back-the-leader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "simulate": "node scripts/simulate.mjs 0 1 2 & node scripts/simulate.mjs 3 4 5 & node scripts/simulate.mjs 6 7 8 & wait; node scripts/merge.mjs"
+  }
+}
