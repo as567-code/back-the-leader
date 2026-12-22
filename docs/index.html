@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back the leader: spending a small ad budget</title>
+<meta name="description" content="Pausing weak ads is the small win. Moving money to the current leader is the big one. Try it on simulated small businesses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='5' height='9' y='7' fill='%2394a3ad'/%3E%3Crect x='6' width='5' height='15' y='1' fill='%23006d77'/%3E%3Crect x='12' width='4' height='5' y='11' fill='%2394a3ad'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pausing weak ads is the small win. Backing the leader is the big one.</h1>
+    <p class="lede">A small business has a few dollars a day and four ads. Here are two ways to spend the same money on the same ads. Each column is a day and each block is one ad. A taller block got more money that day. A darker block is an ad that truly works better, which neither side is told.</p>
+  </header>
+
+  <section aria-label="Settings" class="controls">
+    <label>Budget a day <output id="budgetOut"></output>
+      <input type="range" id="budget" min="5" max="100" step="5" value="20"></label>
+    <label>Usual cost of a sign-up <output id="costOut"></output>
+      <input type="range" id="cost" min="5" max="80" step="5" value="25"></label>
+    <label>How much the ads differ <output id="spreadOut"></output>
+      <input type="range" id="spread" min="0.1" max="1" step="0.01" value="0.6" list="real">
+      <datalist id="real"><option value="0.27" label="real headlines"></option></datalist></label>
+    <div class="buttons">
+      <button id="fresh" type="button">Try another business</button>
+      <button id="headline" type="button" class="quiet">Set to real headline data</button>
+    </div>
+  </section>
+
+  <section class="race" aria-label="Thirty days, two ways of spending">
+    <figure>
+      <figcaption><b>Pause at $38 with no sign-ups</b><span id="aNum"></span></figcaption>
+      <canvas id="a" role="img" aria-label="Daily spend by ad under the pause rule"></canvas>
+    </figure>
+    <figure>
+      <figcaption><b>Back the leader</b><span id="bNum"></span></figcaption>
+      <canvas id="b" role="img" aria-label="Daily spend by ad when backing the leader"></canvas>
+    </figure>
+    <p class="axis"><span>Day 1</span><span>Day 30</span></p>
+  </section>
+
+  <section class="verdict">
+    <h2 id="verdict" aria-live="polite"></h2>
+    <canvas id="hist" role="img" aria-label="Difference in sign-ups across 400 simulated businesses"></canvas>
+    <p class="axis"><span>Bar height: number of businesses. Left to right: change in sign-ups.</span></p>
+    <p id="verdictNote" class="note"></p>
+  </section>
+
+  <section class="luck">
+    <h2>A good ad can look dead</h2>
+    <p>If an ad has spent <input id="lSpend" type="number" min="1" max="1000" value="38" inputmode="numeric" aria-label="Dollars spent"> dollars with no sign-ups, and good ads get one every <input id="lCost" type="number" min="1" max="1000" value="25" inputmode="numeric" aria-label="Dollars per sign-up for a good ad"> dollars, then a good ad would look this bad <strong id="lOut"></strong> of the time.</p>
+    <p class="note">I started this project to stop that mistake. It turned out to matter less than I expected: when fresh ads are cheap to make, replacing early is fine, even if a few good ones go with the bad.</p>
+  </section>
+
+  <section>
+    <h2>What held up when conditions changed</h2>
+    <p>Each row is a different set of simulated businesses that no rule was tuned on. "Learned" is a statistical method (Thompson sampling) that also uses ad results from 1,200 past customers.</p>
+    <div class="scroll"><table id="table"><thead><tr><th scope="col">Condition</th><th scope="col">Back the leader, compared with pausing at $38</th><th scope="col">Back the leader, compared with the best pause-only rule</th><th scope="col">Learned method, compared with backing the leader</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="tableNote"></p>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>The rule I'd ship first</h2>
+      <ol>
+        <li>Put most of each day's budget on the ad with the lowest cost per sign-up so far.</li>
+        <li>Split the rest evenly, so other ads still get a chance.</li>
+        <li>Swap an ad out once it has spent half the usual cost of a sign-up with nothing to show, or costs over 1.5 times the target.</li>
+        <li>If ads wear out quickly, drop the leader's share to about half.</li>
+      </ol>
+      <p>The learned method earns its extra complexity mainly when businesses differ a lot from each other.</p>
+    </div>
+    <div>
+      <h2>What this doesn't show</h2>
+      <ul>
+        <li>The businesses are simulated. No real ad account was used.</li>
+        <li>The only real data is how much headlines differ, from <span id="tests"></span> tests in the <a href="https://osf.io/jd64p/">Upworthy Research Archive</a> (CC BY 4.0). Whole video ads may differ more; I don't know by how much.</li>
+        <li>Ad platforms run their own auctions and learning periods, which are not modeled.</li>
+        <li>It assumes new ads cost nothing to make.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Independent project by <a href="https://github.com/as567-code">Aditya Swaroop</a>, built with Claude Code. Not affiliated with any ad platform or company. <a href="https://github.com/as567-code/back-the-leader">Code, tests and how to rerun it</a></footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

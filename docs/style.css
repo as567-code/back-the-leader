@@ -1,0 +1,68 @@
+:root {
+  --ink: #13262b;
+  --soft: #51666c;
+  --line: #cfd9db;
+  --paper: #f3f6f6;
+  --panel: #ffffff;
+  --good: #006d77;
+  --loss: #b3541e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1000px; margin: 0 auto; padding: 40px 24px 60px; }
+h1 { font-size: clamp(28px, 4.6vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 20em; text-wrap: balance; }
+h2 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.01em; }
+.lede { max-width: 42em; margin: 0; color: var(--soft); }
+section { margin-top: 34px; }
+.note { color: var(--soft); font-size: 15px; max-width: 46em; }
+a { color: var(--good); }
+
+.controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 28px; }
+.controls label { font-size: 15px; font-weight: 600; }
+.controls output { float: right; font-weight: 500; color: var(--good); }
+input[type="range"] { width: 100%; margin: 8px 0 0; accent-color: var(--good); height: 24px; }
+.buttons { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+button { font: inherit; font-size: 15px; font-weight: 600; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--good); background: var(--good); color: #fff; cursor: pointer; }
+button.quiet { background: transparent; color: var(--good); }
+button:hover { filter: brightness(1.08); }
+:focus-visible { outline: 3px solid #e9a03b; outline-offset: 2px; }
+
+.race { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 10px; margin-top: 22px; }
+figure { margin: 0 0 14px; }
+figcaption { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+canvas { display: block; width: 100%; height: 120px; }
+#hist { height: 130px; margin-top: 12px; }
+.axis { display: flex; justify-content: space-between; margin: 0; font-size: 13px; color: var(--soft); }
+
+.verdict h2 { font-size: 26px; max-width: 30em; }
+.luck { border-left: 4px solid var(--loss); padding-left: 18px; }
+.luck p { max-width: 44em; margin: 0 0 8px; }
+.luck input { width: 4.6em; font: inherit; font-weight: 700; padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--ink); }
+.luck strong { color: var(--loss); font-size: 1.25em; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); font-size: 15.5px; min-width: 560px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 14px; color: var(--soft); font-weight: 600; }
+td small { color: var(--soft); display: block; }
+tr.real { background: #e6f1f1; }
+.up { color: var(--good); font-weight: 700; }
+.flat { color: var(--soft); font-weight: 700; }
+.down { color: var(--loss); font-weight: 700; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.two li { margin-bottom: 6px; }
+.two ol, .two ul { padding-left: 1.2em; margin: 0 0 10px; }
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+
+@media (max-width: 720px) {
+  main { padding: 26px 16px 44px; }
+  .controls, .two { grid-template-columns: 1fr; }
+  .race { padding: 14px 12px 8px; }
+  canvas { height: 96px; }
+}
